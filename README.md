@@ -1,32 +1,47 @@
 # Trabalho Justo
 
-Assistente de direitos trabalhistas para quem vive de bico, app e informalidade —
-via WhatsApp, com IA 100% open source. Eixo 3 do projeto COLOSSO.
+**O que é:** um robô de WhatsApp para quem trabalha em aplicativo (motorista,
+entregador) ou na informalidade. Ele faz duas contas que quase ninguém faz:
 
-## O que faz (v1)
+1. **Quanto você ganha de verdade por hora** — o app mostra o valor bruto;
+   o robô desconta gasolina, manutenção, depreciação do veículo e o tempo
+   que você fica online esperando corrida.
+2. **Quanto a empresa te deve na rescisão** — aviso prévio, 13º, férias + 1/3
+   e a multa de 40% do FGTS, com os artigos da lei citados.
 
-1. **Calculadora de ganho real** para motoristas e entregadores de app:
-   quanto você realmente ganha por hora, descontando combustível, manutenção,
-   depreciação e o tempo online sem corrida.
-2. **Leitor de documentos de trabalho**: foto de contracheque, notificação de
-   dispensa ou contrato → explicação simples + verbas possíveis (via RAG sobre
-   a CLT), com a mesma tripla verificação do Leia por Mim.
-3. **Encaminhamento**: sindicato da categoria, Defensoria Pública, MPT.
+**Para quem é:** sindicatos, associações de entregadores, movimentos de
+trabalhadores de app. Código aberto (AGPL-3.0).
 
-## Herda do colosso-core
+## Como usar pelo WhatsApp (depois de instalado)
 
-LLM (Ollama), WhatsApp (Evolution API), auditoria LGPD e geração de DOCX —
-este repo traz apenas a lógica de domínio trabalhista.
+- Manda: `ganhei 150, rodei 80 km, 12 horas` → recebe a conta real
+- Manda: `RESCISAO` → o robô pede salário, tempo de casa e saldo do FGTS
+- Manda foto do contracheque ou da carta de dispensa → explicação simples
 
-## Rodar
+## Como colocar para funcionar
 
 ```bash
+git clone https://github.com/Spacecoa/trabalho-justo.git
+cd trabalho-justo
 pip install -r requirements.txt
+
+# Testar (não precisa de nada rodando)
 python tests/test_trabalho.py
-python scripts/ingerir_clt.py --offline   # baixa a CLT do Planalto (~1.835 artigos)
+python tests/test_completo.py
+
+# Baixar a CLT oficial (base das respostas jurídicas)
+python scripts/ingerir_clt.py --offline
 ```
 
-## Princípio
+Para o WhatsApp, usa a mesma Evolution API do irmão mais velho
+(github.com/Spacecoa/leia-por-mim) — instância "trabalho-justo".
 
-Informação que vira poder de negociação: quem sabe quanto ganha de verdade
-e quais são seus direitos não aceita qualquer condição.
+## Limites honestos
+
+- Os valores de rescisão são **estimativas** para a pessoa saber o que esperar;
+  o cálculo oficial exige sindicato, contador ou advogado
+- O salário mínimo de referência (R$ 1.621 em 2026) está em
+  `trabalho/calculadora.py` — atualize todo janeiro
+- O robô sempre repete: informação, não aconselhamento jurídico
+
+Projeto do ecossistema COLOSSO. Núcleo compartilhado: github.com/Spacecoa/colosso-core
