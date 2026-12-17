@@ -1,5 +1,11 @@
 # Trabalho Justo
 
+![Licença: AGPL-3.0](https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0-blue)
+![Python](https://img.shields.io/badge/python-3.11%2B-green)
+
+> 🧭 **Ecossistema COLOSSO** — projeto **3** de 3
+> [Core](https://github.com/Spacecoa/colosso-core) › [Leia por Mim](https://github.com/Spacecoa/leia-por-mim) › [Radar Municipal](https://github.com/Spacecoa/radar-municipal) › **Trabalho Justo**
+
 **O que é:** um robô de WhatsApp para quem trabalha em aplicativo (motorista,
 entregador) ou na informalidade. Ele faz duas contas que quase ninguém faz:
 
@@ -16,7 +22,9 @@ trabalhadores de app. Código aberto (AGPL-3.0).
 
 - Manda: `ganhei 150, rodei 80 km, 12 horas` → recebe a conta real
 - Manda: `RESCISAO` → o robô pede salário, tempo de casa e saldo do FGTS
-- Manda foto do contracheque ou da carta de dispensa → explicação simples
+- Manda foto do contracheque ou da carta de dispensa → na primeira vez ele pede
+  autorização (responda **SIM, AUTORIZO**) → explicação simples
+- **MEUS DADOS** mostra o que é guardado · **APAGAR** apaga tudo
 
 ## Como colocar para funcionar
 
@@ -38,6 +46,10 @@ Para o WhatsApp, usa a mesma Evolution API do irmão mais velho
 
 ## Limites honestos
 
+- As contas **não ficam guardadas** — são calculadas e esquecidas; documentos
+  (contracheque, dispensa) só são lidos **depois da sua autorização** e a foto
+  é apagada em seguida. Comandos de privacidade: **MEUS DADOS** e **APAGAR**
+  (detalhes em [docs/PRIVACIDADE.md](docs/PRIVACIDADE.md))
 - Os valores de rescisão são **estimativas** para a pessoa saber o que esperar;
   o cálculo oficial exige sindicato, contador ou advogado
 - O salário mínimo de referência (R$ 1.621 em 2026) está em
@@ -45,3 +57,4 @@ Para o WhatsApp, usa a mesma Evolution API do irmão mais velho
 - O robô sempre repete: informação, não aconselhamento jurídico
 
 Projeto do ecossistema COLOSSO. Núcleo compartilhado: github.com/Spacecoa/colosso-core
+Site do projeto: github.com/Spacecoa/colosso-site
