@@ -75,12 +75,37 @@ def teste_bot_rescisao_fluxo():
 
 def teste_bot_documento_e_saudacao():
     enviadas = []
-    asyncio.run(processar_mensagem(evento(imagem=True),
-                                   {"enviar": lambda n, t: enviadas.append(t)}))
+    # sem consentimento: documento é descartado com pedido de autorização
+    r = asyncio.run(processar_mensagem(
+        evento(imagem=True),
+        {"enviar": lambda n, t: enviadas.append(t),
+         "tem_consentimento": lambda n: False}))
+    assert r["acao"] == "consentimento_pendente" and "AUTORIZO" in enviadas[0]
+    # com consentimento: documento aceito
+    r = asyncio.run(processar_mensagem(
+        evento(imagem=True),
+        {"enviar": lambda n, t: enviadas.append(t),
+         "tem_consentimento": lambda n: True}))
+    assert r["acao"] == "documento_recebido" and "lendo" in enviadas[1]
     asyncio.run(processar_mensagem(evento("oi"),
                                    {"enviar": lambda n, t: enviadas.append(t)}))
-    assert "lendo" in enviadas[0] and "Trabalho Justo" in enviadas[1]
-    print("OK  orquestrador: documento recebido e saudação")
+    assert "Trabalho Justo" in enviadas[2]
+    print("OK  orquestrador: consentimento p/ documento, aceite e saudação")
+
+
+def teste_bot_direitos_titular():
+    enviadas = []
+    deps = {"enviar": lambda n, t: enviadas.append(t),
+            "consentir": lambda n: True,
+            "consultar_dados": lambda n: [],
+            "apagar_dados": lambda n: 0}
+    r = asyncio.run(processar_mensagem(evento("SIM, AUTORIZO"), deps))
+    assert r["acao"] == "consentimento_dado"
+    r = asyncio.run(processar_mensagem(evento("MEUS DADOS"), deps))
+    assert r["acao"] == "consulta_dados" and "não ficam guardadas" in enviadas[1]
+    r = asyncio.run(processar_mensagem(evento("APAGAR"), deps))
+    assert r["acao"] == "dados_apagados" and "Apaguei 0" in enviadas[2]
+    print("OK  orquestrador: consentimento, MEUS DADOS e APAGAR (art. 18)")
 
 
 if __name__ == "__main__":
@@ -90,4 +115,5 @@ if __name__ == "__main__":
     teste_bot_ganho_real()
     teste_bot_rescisao_fluxo()
     teste_bot_documento_e_saudacao()
+    teste_bot_direitos_titular()
     print("\nTodos os testes completos passaram.")
