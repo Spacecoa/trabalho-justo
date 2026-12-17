@@ -4,6 +4,7 @@ Fluxos:
 - Texto com números ("ganhei 150, rodei 80km, 12h") → calculadora de ganho real
   (processado em memória, nada é guardado)
 - "RESCISAO" ou dados estruturados → estimativa de verbas rescisórias
+  (condicionada ao reconhecimento judicial de vínculo — ver rescisao.py)
 - Foto/PDF de documento → extração LLM + explicação (exige consentimento:
   contracheque pode conter dado sensível, ex.: plano de saúde, dependentes)
 - Direitos do titular (LGPD, art. 18): MEUS DADOS e APAGAR
@@ -22,7 +23,8 @@ APP = "trabalho-justo"
 SAUDACAO = (
     "Olá! Eu sou o Trabalho Justo. Posso:\n"
     "1️⃣ Calcular seu GANHO REAL de app — me mande: *ganhei X, rodei Y km, Z horas*\n"
-    "2️⃣ Estimar sua RESCISÃO — responda *RESCISAO*\n"
+    "2️⃣ Estimar o que você receberia *se a Justiça reconhecer vínculo* com o "
+    "app — responda *RESCISAO*\n"
     "3️⃣ Ler contracheque ou carta de dispensa — envie FOTO ou PDF\n\n"
     "Informação, não aconselhamento jurídico. "
     "Privacidade: responda *MEUS DADOS* para ver o que guardo ou *APAGAR* para apagar."
@@ -129,7 +131,15 @@ async def processar_mensagem(evento: dict, deps: dict | None = None) -> dict | N
     # --- Fluxo 2: rescisão (pede dados estruturados; nada é guardado) ---
     if t.startswith("RESCIS"):
         enviar(msg["numero"],
-               "Para estimar sua rescisão, responda neste formato:\n"
+               "Antes da conta, o recado honesto: hoje a lei *não garante* "
+               "rescisão automática para quem trabalha em app. O STF ainda não "
+               "decidiu se motorista e entregador são empregados das "
+               "plataformas. 13º, férias, FGTS e aviso prévio só existem *se a "
+               "Justiça reconhecer o vínculo* no seu caso — e quem decide é a "
+               "prova (prints de corridas, bloqueios, avaliações).\n\n"
+               "Mesmo assim, vale saber o tamanho do que está em jogo. Para "
+               "estimar o que você receberia *se o vínculo for reconhecido*, "
+               "responda neste formato:\n"
                "*salario X, tempo Y meses, fgts Z*\n"
                "Ex.: salario 2500, tempo 26 meses, fgts 8000")
         return {"acao": "rescisao_pediu_dados"}

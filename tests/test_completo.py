@@ -66,10 +66,12 @@ def teste_bot_rescisao_fluxo():
     r1 = asyncio.run(processar_mensagem(evento("RESCISAO"),
                                         {"enviar": lambda n, t: enviadas.append(t)}))
     assert r1["acao"] == "rescisao_pediu_dados"
+    assert "não garante" in enviadas[0] and "vínculo" in enviadas[0]  # honestidade jurídica
     r2 = asyncio.run(processar_mensagem(
         evento("salario 2500, tempo 26 meses, fgts 8000"),
         {"enviar": lambda n, t: enviadas.append(t)}))
     assert r2["acao"] == "rescisao_calculada" and "rescisão" in enviadas[1]
+    assert "SE a Justiça reconhecer" in enviadas[1]  # condição do vínculo explícita
     print("OK  orquestrador: fluxo rescisão em 2 passos")
 
 

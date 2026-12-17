@@ -1,5 +1,13 @@
 """Cálculo de verbas rescisórias (dispensa sem justa causa).
 
+ATENÇÃO JURÍDICA (verificado em dez/2026): para trabalhadores de aplicativo,
+essas verbas NÃO são automáticas. Não há lei que reconheça vínculo de emprego
+com as plataformas (PLP 12/2024 parado na Câmara; PLP 152/2025 não votado) e
+o STF ainda não julgou o Tema 1.291. 13º, férias, FGTS e aviso prévio só são
+devidos SE a Justiça reconhecer o vínculo no caso concreto (arts. 2º e 3º da
+CLT — subordinação, inclusive algorítmica, art. 6º, parágrafo único).
+Este módulo estima o valor EM JOGO caso o vínculo seja reconhecido.
+
 Referências CLT (estáveis): aviso prévio 30 dias + 3 dias por ano trabalhado
 (art. 487), teto 90 dias; multa de 40% do FGTS (art. 18, §1º Lei 8.036/90);
 férias proporcionais + 1/3 constitucional; 13º proporcional (Lei 4.090/62).
@@ -52,13 +60,18 @@ def rescisao_sem_justa_causa(salario: float, meses_trabalhados: int,
 def explicar(r: dict, salario: float) -> str:
     """Texto simples para WhatsApp."""
     return (
-        f"📋 Estimativa da sua rescisão (sem justa causa):\n"
+        f"⚠️ *Antes de tudo:* 13º, férias, FGTS e aviso prévio só são devidos "
+        f"SE a Justiça reconhecer *vínculo de emprego* com o app (arts. 2º e 3º "
+        f"da CLT). Hoje isso não é automático — o STF ainda não decidiu.\n\n"
+        f"📋 Se o vínculo for reconhecido, a estimativa da rescisão (sem justa causa) é:\n"
         f"• Aviso prévio ({r['aviso_previo_dias']} dias): R$ {r['aviso_previo']:,.2f}\n"
         f"• 13º proporcional: R$ {r['decimo_proporcional']:,.2f}\n"
         f"• Férias + 1/3: R$ {r['ferias_proporcionais']:,.2f}\n"
         f"• Multa de 40% do FGTS: R$ {r['multa_fgts_40']:,.2f}\n"
         f"• Total estimado: R$ {r['total_estimado']:,.2f}\n\n"
-        f"Valores aproximados para você saber o que esperar — confirme com o "
-        f"sindicato da sua categoria ou a Defensoria Pública (gratuita). "
+        f"O que decide o caso é a prova: guarde prints de corridas, bloqueios, "
+        f"metas e avaliações. E contribua com o INSS como autônomo ou MEI — é a "
+        f"proteção que existe hoje. Confirme tudo com o sindicato da sua "
+        f"categoria ou a Defensoria Pública (gratuita). "
         f"Isto é informação, não aconselhamento jurídico."
     )
